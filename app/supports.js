@@ -292,7 +292,7 @@ const Supports = () => {
 const styles = StyleSheet.create({
    bodyContainer: {
       flexGrow: 1,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    scrollContainer: {
       flexGrow: 1,
@@ -303,7 +303,7 @@ const styles = StyleSheet.create({
       paddingTop: 20,
       paddingBottom: 40,
       paddingHorizontal: 40,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    addModalContainer: {
       flex: 1,
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
       padding: 40,
       width: "90%",
       borderRadius: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
 });
 

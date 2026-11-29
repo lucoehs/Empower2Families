@@ -37,7 +37,7 @@ const wideButtonStyles = StyleSheet.create({
       marginVertical: 10,
       padding: 15,
       borderRadius: 5,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       elevation: 5, // For Android shadow
       shadowColor: "#000", // For iOS shadow
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow

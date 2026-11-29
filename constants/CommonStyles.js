@@ -16,7 +16,7 @@ export const COMMONSTYLES = StyleSheet.create({
       textAlign: "center",
       width: "60%",
       fontSize: 20,
-      color: "darkgrey",
+      color: "#A9A9A9",
    },
    emptyAlertContainer: {
       flex: 1,

@@ -26,7 +26,6 @@ import { File, Directory, Paths } from "expo-file-system";
 // internal imports
 import { COLORS } from "@/constants/Colors";
 import { COMMONSTYLES } from "@/constants/CommonStyles";
-import Achievements from "./achievements";
 
 export default function Statistics() {
    // Get database
@@ -57,20 +56,19 @@ export default function Statistics() {
       setIsLoading(!isLoading);
    };
 
-   const getGoalsCount = async () =>
-   {
-      const result = (await database.getFirstAsync(
+   const getGoalsCount = async () => {
+      const result = await database.getFirstAsync(
          "SELECT COUNT(*) FROM goals WHERE met = ?;",
-         1
-      ));
+         1,
+      );
       setGoalsCount(result["COUNT(*)"]);
-   }
+   };
 
    const getAchievementsCount = async () => {
       const result = await database.getFirstAsync(
-         "SELECT COUNT(*) FROM achievements"
+         "SELECT COUNT(*) FROM achievements WHERE goal_id IS NULL;",
       );
-      setAchievementsCount(result["COUNT(*)"] - goalsCount);
+      setAchievementsCount(result["COUNT(*)"]);
    };
 
    // Draw screen
@@ -88,14 +86,59 @@ export default function Statistics() {
                   <ActivityIndicator size="large" color={COLORS.primaryColor} />
                ) : (
                   <View style={statisticsStyles.container}>
-                     <View style={statisticsStyles.totalContainer}>
-                        <Text style={statisticsStyles.header}>Summary:</Text>
+                     <View style={statisticsStyles.subContainer}>
+                        <Text style={statisticsStyles.headerName}>
+                           Summary:
+                        </Text>
                         <Text style={statisticsStyles.text}>
                            Total Goals Completed: {goalsCount}
                         </Text>
                         <Text style={statisticsStyles.text}>
                            Achievements (excluding goals): {achievementsCount}
                         </Text>
+                     </View>
+                     <View style={statisticsStyles.subContainer}>
+                        <Text style={statisticsStyles.headerName}>Trends</Text>
+                        <View style={statisticsStyles.rowContainer}>
+                           <TouchableOpacity
+                              style={statisticsStyles.rectangleButton}
+                           >
+                              <Text>All Time</Text>
+                           </TouchableOpacity>
+                           <TouchableOpacity
+                              style={statisticsStyles.rectangleButton}
+                           >
+                              <Text>Past Month</Text>
+                           </TouchableOpacity>
+                           <TouchableOpacity
+                              style={statisticsStyles.rectangleButton}
+                           >
+                              <Text>Past Week</Text>
+                           </TouchableOpacity>
+                        </View>
+
+                        <Text style={statisticsStyles.text}>
+                           Graph will be here
+                        </Text>
+
+                        <View style={statisticsStyles.rowContainer}>
+                           <Text style={{ marginRight: 5 }}>Filter by:</Text>
+                           <TouchableOpacity
+                              style={statisticsStyles.rectangleButton}
+                           >
+                              <Text>All</Text>
+                           </TouchableOpacity>
+                           <TouchableOpacity
+                              style={statisticsStyles.rectangleButton}
+                           >
+                              <Text>Goals</Text>
+                           </TouchableOpacity>
+                           <TouchableOpacity
+                              style={statisticsStyles.rectangleButton}
+                           >
+                              <Text>Achievements</Text>
+                           </TouchableOpacity>
+                        </View>
                      </View>
                   </View>
                )}
@@ -122,28 +165,36 @@ const statisticsStyles = StyleSheet.create({
       marginVertical: 10,
       padding: 10,
       borderRadius: 5,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
-   totalContainer: {
+   subContainer: {
+      justifyContent:"center",
+      margin: 10,
       padding: 15,
       borderWidth: 0.5,
       borderRadius: 10,
       borderStyle: "dashed",
    },
-   subContainer: {
+   rowContainer: {
       flexGrow: 1,
       flexDirection: "row",
-      alignItems: "stretch",
-      justifyContent: "space-between",
+      alignSelf: "center",
+      alignItems: "center",
       marginVertical: 5,
       marginLeft: 10,
    },
-   childInfo: {
-      flexDirection: "column",
-      alignContent: "space-around",
-      flexShrink: 1,
+   rectangleButton: {
+      margin: 0,
+      paddingVertical: 5,
+      paddingHorizontal: 10,
+      borderWidth: 1,
+      borderRadius: 0,
+      borderStyle: "solid",
+      borderColor: "#e4e4e4",
+      borderEndColor: "grey",
+      backgroundColor: "#f4f4f4",
    },
-   header: {
+   headerName: {
       marginBottom: 5,
       fontWeight: "bold",
       fontSize: 15,
@@ -157,7 +208,7 @@ const statisticsStyles = StyleSheet.create({
       top: -80,
       right: -20,
       padding: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       elevation: 5, // For Android shadow
       shadowColor: "#000", // For iOS shadow
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow
@@ -170,7 +221,7 @@ const statisticsStyles = StyleSheet.create({
 const styles = StyleSheet.create({
    bodyContainer: {
       flexGrow: 1,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    scrollContainer: {
       flexGrow: 1,
@@ -181,7 +232,7 @@ const styles = StyleSheet.create({
       paddingTop: 10,
       paddingBottom: 40,
       paddingHorizontal: 20,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    pageTitle: {
       marginBottom: 15,
@@ -201,6 +252,6 @@ const styles = StyleSheet.create({
       width: "90%",
       padding: 40,
       borderRadius: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
 });

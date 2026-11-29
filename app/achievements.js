@@ -218,7 +218,7 @@ const listItemStyles = StyleSheet.create({
       justifyContent: "space-between",
       marginVertical: 10,
       padding: 20,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       borderRadius: 5,
       elevation: 5, // For Android shadow
       shadowColor: "#000", // For iOS shadow
@@ -251,7 +251,7 @@ const listItemStyles = StyleSheet.create({
 const styles = StyleSheet.create({
    bodyContainer: {
       flexGrow: 1,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    scrollContainer: {
       flexGrow: 1,
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
       paddingTop: 10,
       paddingBottom: 40,
       paddingHorizontal: 40,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    addModalContainer: {
       flex: 1,
@@ -276,6 +276,6 @@ const styles = StyleSheet.create({
       padding: 40,
       width: "90%",
       borderRadius: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
 });

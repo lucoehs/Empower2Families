@@ -535,7 +535,7 @@ function GoalItem({
 // Styles for list of goals
 const listItemStyles = StyleSheet.create({
    contentContainer: {
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       borderRadius: 5,
       flexDirection: "row",
       justifyContent: "space-between",
@@ -554,7 +554,7 @@ const listItemStyles = StyleSheet.create({
    },
    menu: {
       position: "absolute",
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       padding: 10,
       top: -80,
       right: -20,
@@ -576,7 +576,7 @@ const listItemStyles = StyleSheet.create({
 const styles = StyleSheet.create({
    bodyContainer: {
       flexGrow: 1,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    scrollContainer: {
       flexGrow: 1,
@@ -587,7 +587,7 @@ const styles = StyleSheet.create({
       paddingTop: 10,
       paddingBottom: 40,
       paddingHorizontal: 40,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    tierSelecter: {
       margin: 10,
@@ -613,6 +613,6 @@ const styles = StyleSheet.create({
       padding: 40,
       width: "90%",
       borderRadius: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
 });

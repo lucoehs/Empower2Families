@@ -190,7 +190,7 @@ const Resources = ({ navigation }) => {
 const styles = StyleSheet.create({
    bodyContainer: {
       height: "100%",
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    mainContentContainer: {
       flex: 1,
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
       paddingTop: 10,
       paddingBottom: 40,
       paddingHorizontal: 40,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    categoryTitle: {
       fontWeight: "bold",

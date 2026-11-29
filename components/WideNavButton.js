@@ -36,6 +36,6 @@ const wideButtonStyles = StyleSheet.create({
    buttonText: {
       fontWeight: "bold",
       fontSize: 15,
-      color: "white",
+      color: COLORS.lightModeBG,
    },
 });

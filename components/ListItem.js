@@ -12,6 +12,7 @@ import {
    MenuTrigger,
 } from "react-native-popup-menu";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { COLORS } from "@/constants/Colors";
 
 // internal imports
 // --
@@ -47,7 +48,7 @@ const listItemStyles = StyleSheet.create({
       marginVertical: 10,
       padding: 20,
       borderRadius: 5,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       elevation: 5, // For Android shadow
       shadowColor: "#000", // For iOS shadow
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow
@@ -64,7 +65,7 @@ const listItemStyles = StyleSheet.create({
       top: -80,
       right: -20,
       padding: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       elevation: 5, // For Android shadow
       shadowColor: "#000", // For iOS shadow
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow

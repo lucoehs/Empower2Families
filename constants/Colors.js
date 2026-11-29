@@ -10,7 +10,7 @@ export const COLORS = {
    lightModeBG: "#ffffff",
 
    // text
-   placeholderText: "darkgrey",
+   placeholderText: "#A9A9A9",
    darkText: "#333333",
    lightText: "#ffffff",
 

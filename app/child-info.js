@@ -471,7 +471,7 @@ const childItemStyles = StyleSheet.create({
       marginVertical: 10,
       padding: 10,
       borderRadius: 5,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       elevation: 5, // For Android shadow
       shadowColor: "#000", // For iOS shadow
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow
@@ -512,7 +512,7 @@ const childItemStyles = StyleSheet.create({
       top: -80,
       right: -20,
       padding: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       elevation: 5, // For Android shadow
       shadowColor: "#000", // For iOS shadow
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow
@@ -525,7 +525,7 @@ const childItemStyles = StyleSheet.create({
 const styles = StyleSheet.create({
    bodyContainer: {
       flexGrow: 1,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    scrollContainer: {
       flexGrow: 1,
@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
       paddingTop: 10,
       paddingBottom: 40,
       paddingHorizontal: 40,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    modalContainer: {
       flex: 1,
@@ -550,6 +550,6 @@ const styles = StyleSheet.create({
       width: "90%",
       padding: 40,
       borderRadius: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
 });

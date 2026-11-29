@@ -561,7 +561,7 @@ function NewMessageButton({ onPress }) {
             <MaterialCommunityIcons
                name="message-outline"
                size={30}
-               color={"white"}
+               color={COLORS.lightModeBG}
             />
          </TouchableOpacity>
       </View>
@@ -631,7 +631,7 @@ const messageStyles = StyleSheet.create({
       padding: 40,
       width: "90%",
       borderRadius: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    messageButtonContainer: {
       position: "absolute",
@@ -660,7 +660,7 @@ const styles = StyleSheet.create({
    },
    bodyContainer: {
       flexGrow: 1,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    mainContentContainer: {
       flex: 1,
@@ -669,7 +669,7 @@ const styles = StyleSheet.create({
       paddingBottom: 40,
       paddingHorizontal: 40,
       width: "100%",
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    tierHeader: {
       marginTop: 20,
@@ -695,7 +695,7 @@ const styles = StyleSheet.create({
       height: "90%",
       width: "90%",
       borderRadius: 20,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    searchInput: {
       marginVertical: 20,
@@ -719,7 +719,7 @@ const styles = StyleSheet.create({
       height: "50%",
       width: "90%",
       borderRadius: 10,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
    },
    tierSelecter: {
       height: 50,
@@ -757,7 +757,7 @@ const styles = StyleSheet.create({
       padding: 20,
       width: "100%",
       borderRadius: 5,
-      backgroundColor: "white",
+      backgroundColor: COLORS.lightModeBG,
       elevation: 5, // For Android shadow
       shadowColor: "#000", // For iOS shadow
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow

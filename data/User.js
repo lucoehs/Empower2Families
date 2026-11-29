@@ -13,7 +13,7 @@ const migrations = [
         bday TEXT,
         bio TEXT,
         avatar TEXT,
-        color TEXT
+        color TEXT DEFAULT "FFFFFF"
       );
     `);
 

@@ -8,6 +8,13 @@ import React, { useEffect, useState } from "react";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useSQLiteContext } from "expo-sqlite";
 import * as ImagePicker from "expo-image-picker";
+import ColorPicker, {
+   Panel3,
+   Swatches,
+   Preview,
+   OpacitySlider,
+   HueSlider,
+} from "reanimated-color-picker";
 import {
    ActivityIndicator,
    Modal,
@@ -40,6 +47,7 @@ export default function ChildInfo() {
    const [isLoading, setIsLoading] = useState(true);
    const [isAddModalVisible, setAddModalVisible] = useState(false);
    const [isEditModalVisible, setEditModalVisible] = useState(false);
+   const [isColorModalVisible, setColorModalVisible] = useState(false);
 
    // Data variables
    const [children, setChildren] = useState([]);
@@ -49,9 +57,11 @@ export default function ChildInfo() {
    const [childName, setChildName] = useState("");
    const [childBday, setChildBday] = useState("");
    const [childBio, setChildBio] = useState("");
+   const [childColor, setChildColor] = useState("");
    const [editedChildsName, setEditedChildsName] = useState("");
    const [editedChildsBday, setEditedChildsBday] = useState("");
    const [editedChildsBio, setEditedChildsBio] = useState("");
+   const [editedChildColor, setEditedChildColor] = useState("");
 
    // Output variables
    const [errorMessage, setErrorMessage] = useState("");
@@ -66,6 +76,10 @@ export default function ChildInfo() {
    // Event handlers
    const toggleAddModal = () => {
       setAddModalVisible(!isAddModalVisible);
+   };
+
+   const toggleColorModal = () => {
+      setColorModalVisible(!isColorModalVisible);
    };
 
    const openEditModal = (child_id, name, bday, bio) => {
@@ -127,6 +141,7 @@ export default function ChildInfo() {
                   bday: child.bday,
                   bio: child.bio,
                   avatar: child.avatar,
+                  color: child.color,
                })),
             );
          });
@@ -212,7 +227,27 @@ export default function ChildInfo() {
       }
    };
 
+   // Select color code for child
+   const selectColor = async (child_id) => {
+      setEditingChildId(child_id);
+      toggleColorModal();
+   };
+
+   const onSubmitColor = async () =>
+   {
+      toggleColorModal();
+      await database.runAsync(
+         "UPDATE children SET color = ?  WHERE child_id = ?;",
+         editedChildColor,
+         editingChildId,
+      );
+      setEditingChildId(null);
+      setEditedChildColor("");
+      syncChildren();
+   }
+
    // Select avatar image for child
+   // not being used right now because there are permissions issues etc. etc. see docs
    const selectAvatar = async (child_id) => {
       const permissionResult =
          await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -273,9 +308,10 @@ export default function ChildInfo() {
                         bday={child.bday}
                         bio={child.bio}
                         avatar={child.avatar}
+                        color={child.color}
                         onDelete={deleteChild}
                         onEdit={editChild}
-                        onAvatarPress={selectAvatar}
+                        onAvatarPress={selectColor}
                      />
                   ))
                )}
@@ -400,6 +436,33 @@ export default function ChildInfo() {
                </View>
             </View>
          </Modal>
+
+         {/* How the color picker modal will appear */}
+         <Modal visible={isColorModalVisible} animationType="slide">
+            <View style={styles.modalContainer}>
+               <View style={styles.modalContent}>
+                  <ColorPicker
+                     style={{ width: "70%" , }}
+                     value="red"
+                     onCompleteJS= {({hex}) => {setEditedChildColor(hex)}}
+                  >
+                     <Preview />
+                     <Panel3 />
+                     <HueSlider />
+                     <OpacitySlider />
+                     <Swatches colors={SWATCHES_COLORS} />
+                  </ColorPicker>
+
+                  {/* Submit button */}
+                  <TouchableOpacity
+                     style={COMMONSTYLES.submitButton}
+                     onPress={onSubmitColor}
+                  >
+                     <Text style={COMMONSTYLES.submitButtonText}>Save</Text>
+                  </TouchableOpacity>
+               </View>
+            </View>
+         </Modal>
       </View>
    );
 }
@@ -411,6 +474,7 @@ function ChildItem({
    bday,
    bio,
    avatar,
+   color,
    onDelete,
    onEdit,
    onAvatarPress,
@@ -423,7 +487,7 @@ function ChildItem({
          >
             {/* Display blank avatar if there is no avatar saved */}
             {!avatar && (
-               <MaterialCommunityIcons name="account-circle" size={100} />
+               <MaterialCommunityIcons name="account-circle" size={100} color={color} />
             )}
 
             {/* Display avatar if there is an avatar saved */}
@@ -461,6 +525,24 @@ function ChildItem({
       </View>
    );
 }
+const SWATCHES_COLORS = [
+   "#f44336",
+   "#E91E63",
+   "#9C27B0",
+   "#3F51B5",
+   "#2196F3",
+   "#00BCD4",
+   "#009688",
+   "#4CAF50",
+   "#8BC34A",
+   "#FFEB3B",
+   "#FFC107",
+   "#FF9800",
+   "#FF5722",
+   "#795548",
+   "#9E9E9E",
+   "#607D8B",
+];
 
 // Child item styles
 const childItemStyles = StyleSheet.create({

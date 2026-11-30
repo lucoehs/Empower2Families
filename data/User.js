@@ -61,7 +61,7 @@ const migrations = [
         text TEXT NOT NULL,
         date INTEGER,
         met INTEGER,
-        child_id INTEGER UNIQUE,
+        child_id INTEGER,
         FOREIGN KEY (child_id) REFERENCES children(child_id) ON DELETE SET NULL
       );
     `);

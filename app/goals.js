@@ -103,6 +103,7 @@ export default function Goals() {
          }
 
          setGoalText("");
+         setGoalChild(null);
       } catch (error) {
          console.log(error);
       }
@@ -112,13 +113,14 @@ export default function Goals() {
    const syncGoals = async () => {
       setIsLoading(true);
       try {
-         database.getAllAsync("SELECT * FROM goals;").then((goals) => {
+         database.getAllAsync("SELECT * FROM goals LEFT JOIN children ON children.child_id = goals.child_id;").then((goals) => {
             setGoals(
                goals.map((goal) => ({
                   goal_id: goal.goal_id,
                   text: goal.text,
                   met: goal.met ? "T" : "F",
                   child: goal.child_id,
+                  color: goal.color
                })),
             );
          });
@@ -136,7 +138,7 @@ export default function Goals() {
             setChildren(
                children.map((child) => ({
                   child_id: child.child_id,
-                  name: child.name,
+                  child_name: child.name,
                })),
             );
          });
@@ -296,6 +298,7 @@ export default function Goals() {
                         goal_id={goal.goal_id}
                         text={goal.text}
                         child_id={goal.child_id}
+                        child_color={goal.color}
                         met={goal.met}
                         onDelete={deleteGoal}
                         onEdit={editGoal}
@@ -443,12 +446,12 @@ export default function Goals() {
                         }}
                      >
                         <Picker.Item
-                           label={"Assign to child (optional)"}
+                           label={"No child"}
                            value={null}
                         />
                         {children.map((child) => (
                            <Picker.Item
-                              label={child.name}
+                              label={child.child_name}
                               value={child.child_id}
                            />
                         ))}
@@ -475,13 +478,16 @@ function GoalItem({
    met,
    goal_id,
    child_id,
+   child_color,
    onDelete,
    onEdit,
    onMet,
    onNotMet,
 }) {
    return (
-      <View style={listItemStyles.contentContainer}>
+      <View
+         style={[listItemStyles.contentContainer, child_color ? {backgroundColor: child_color} : {backgroundColor: COLORS.lightModeBG}]}
+      >
          <View style={listItemStyles.goalItems}>
             {/* Goal text */}
             <Text style={listItemStyles.goalText}>{text}</Text>
@@ -535,7 +541,6 @@ function GoalItem({
 // Styles for list of goals
 const listItemStyles = StyleSheet.create({
    contentContainer: {
-      backgroundColor: COLORS.lightModeBG,
       borderRadius: 5,
       flexDirection: "row",
       justifyContent: "space-between",
@@ -547,6 +552,7 @@ const listItemStyles = StyleSheet.create({
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow
       shadowOpacity: 0.2, // For iOS shadow
       shadowRadius: 10,
+      backgroundColor: COLORS.lightModeBG,
    },
    goalText: {
       fontWeight: "bold",
@@ -554,7 +560,6 @@ const listItemStyles = StyleSheet.create({
    },
    menu: {
       position: "absolute",
-      backgroundColor: COLORS.lightModeBG,
       padding: 10,
       top: -80,
       right: -20,
@@ -563,6 +568,7 @@ const listItemStyles = StyleSheet.create({
       shadowOffset: { width: 2, height: 4 }, // For iOS shadow
       shadowOpacity: 0.2, // For iOS shadow
       shadowRadius: 10,
+      backgroundColor: COLORS.lightModeBG,
    },
    goalItems: {
       flexDirection: "row",
@@ -594,8 +600,9 @@ const styles = StyleSheet.create({
       height: 50,
       width: 300,
       color: "black",
-      backgroundColor: "#DDD",
       dropdownIconColor: "black",
+      backgroundColor: "#DDD",
+      dropdownRippleColor: "black"
    },
    tierText: {
       fontWeight: "bold",

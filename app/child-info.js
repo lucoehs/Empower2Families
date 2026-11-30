@@ -12,7 +12,6 @@ import ColorPicker, {
    Panel3,
    Swatches,
    Preview,
-   OpacitySlider,
    HueSlider,
 } from "reanimated-color-picker";
 import {
@@ -449,7 +448,6 @@ export default function ChildInfo() {
                      <Preview />
                      <Panel3 />
                      <HueSlider />
-                     <OpacitySlider />
                      <Swatches colors={SWATCHES_COLORS} />
                   </ColorPicker>
 

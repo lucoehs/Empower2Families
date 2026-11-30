@@ -57,15 +57,18 @@ export default function Achievements() {
 
       try {
          database
-            .getAllAsync("SELECT * FROM achievements ORDER BY date DESC;")
-            .then((entries) => {
+            .getAllAsync(
+               "SELECT a.*, g.goal_id, c.color FROM achievements AS a LEFT JOIN goals AS g ON g.goal_id = a.goal_id LEFT JOIN children AS c ON c.child_id = g.child_id ORDER BY date DESC;",
+            )
+            .then((achievements) => {
                setAchievments(
-                  entries.map((achievements) => ({
-                     achievement_id: achievements.achievement_id,
-                     text: achievements.text,
+                  achievements.map((achievement) => ({
+                     achievement_id: achievement.achievement_id,
+                     text: achievement.text,
                      // Assuming you want to display the timestamp as well
-                     timestamp: achievements.date,
-                     goal_id: achievements.goal_id,
+                     timestamp: achievement.date,
+                     goal_id: achievement.goal_id,
+                     child_color: achievement.color,
                   })),
                );
             });
@@ -127,6 +130,7 @@ export default function Achievements() {
                         text={achievement.text}
                         timestamp={achievement.timestamp}
                         achievement_id={achievement.achievement_id}
+                        child_color={achievement.child_color}
                      />
                   ))
                )}
@@ -189,7 +193,7 @@ export default function Achievements() {
 }
 
 // Achievement card component
-function Achievement({ text, timestamp }) {
+function Achievement({ text, timestamp, achievement_id, child_color }) {
    // Format the timestamp using date-fns library
    const formattedDate = timestamp
       ? format(new Date(timestamp), "MMM dd, yyyy")
@@ -200,7 +204,14 @@ function Achievement({ text, timestamp }) {
 
    // Draw card
    return (
-      <View style={listItemStyles.listItemContainer}>
+      <View
+         style={[
+            listItemStyles.listItemContainer,
+            child_color
+               ? { backgroundColor: child_color }
+               : { backgroundColor: COLORS.lightModeBG },
+         ]}
+      >
          <Text style={listItemStyles.achievementText}>{text}</Text>
          <View style={listItemStyles.timeAndDateCompletedContainer}>
             <Text style={listItemStyles.dateText}>{formattedDate}</Text>

@@ -33,7 +33,7 @@ const migrations = [
         achievement_id INTEGER PRIMARY KEY AUTOINCREMENT,
         text TEXT NOT NULL,
         date INTEGER,
-        goal_id INTEGER UNIQUE,
+        goal_id INTEGER,
         FOREIGN KEY (goal_id) REFERENCES goals(goal_id) ON DELETE SET NULL
       );
     `);

@@ -113,7 +113,7 @@ export default function Goals() {
    const syncGoals = async () => {
       setIsLoading(true);
       try {
-         database.getAllAsync("SELECT * FROM goals LEFT JOIN children ON children.child_id = goals.child_id;").then((goals) => {
+         database.getAllAsync("SELECT goals.*, children.color FROM goals LEFT JOIN children ON children.child_id = goals.child_id;").then((goals) => {
             setGoals(
                goals.map((goal) => ({
                   goal_id: goal.goal_id,

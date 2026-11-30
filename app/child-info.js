@@ -13,6 +13,7 @@ import ColorPicker, {
    Swatches,
    Preview,
    HueSlider,
+   SaturationSlider,
 } from "reanimated-color-picker";
 import {
    ActivityIndicator,
@@ -31,7 +32,6 @@ import {
    MenuOptions,
    MenuTrigger,
 } from "react-native-popup-menu";
-import { File, Directory, Paths } from "expo-file-system";
 
 // internal imports
 import { COLORS } from "@/constants/Colors";
@@ -439,16 +439,23 @@ export default function ChildInfo() {
          {/* How the color picker modal will appear */}
          <Modal visible={isColorModalVisible} animationType="slide">
             <View style={styles.modalContainer}>
-               <View style={styles.modalContent}>
+               <View
+                  style={[styles.modalContent, { width: "75%", padding: 10 }]}
+               >
+                  <Text style={COMMONSTYLES.modalTitle}>Pick A Color</Text>
                   <ColorPicker
-                     style={{ width: "70%" , }}
-                     value="red"
-                     onCompleteJS= {({hex}) => {setEditedChildColor(hex)}}
+                     style={{ width: "67%" }}
+                     value="white"
+                     onCompleteJS={({ hex }) => {
+                        setEditedChildColor(hex);
+                     }}
                   >
-                     <Preview />
-                     <Panel3 />
-                     <HueSlider />
-                     <Swatches colors={SWATCHES_COLORS} />
+                     <Preview style={{ margin: 5 }} />
+                     <Panel3 style={{ margin: 5 }} />
+                     <HueSlider style={{ margin: 5, marginBottom: 15 }} />
+                     <SaturationSlider
+                        style={{ margin: 5, marginBottom: 20 }}
+                     />
                   </ColorPicker>
 
                   {/* Submit button */}
@@ -523,24 +530,6 @@ function ChildItem({
       </View>
    );
 }
-const SWATCHES_COLORS = [
-   "#f44336",
-   "#E91E63",
-   "#9C27B0",
-   "#3F51B5",
-   "#2196F3",
-   "#00BCD4",
-   "#009688",
-   "#4CAF50",
-   "#8BC34A",
-   "#FFEB3B",
-   "#FFC107",
-   "#FF9800",
-   "#FF5722",
-   "#795548",
-   "#9E9E9E",
-   "#607D8B",
-];
 
 // Child item styles
 const childItemStyles = StyleSheet.create({

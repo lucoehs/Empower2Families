@@ -536,7 +536,6 @@ const childItemStyles = StyleSheet.create({
    container: {
       flexDirection: "row",
       alignItems: "center",
-      //justifyContent: "space-between",
       marginVertical: 10,
       padding: 10,
       borderRadius: 5,

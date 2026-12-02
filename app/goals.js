@@ -113,17 +113,21 @@ export default function Goals() {
    const syncGoals = async () => {
       setIsLoading(true);
       try {
-         database.getAllAsync("SELECT goals.*, children.color FROM goals LEFT JOIN children ON children.child_id = goals.child_id;").then((goals) => {
-            setGoals(
-               goals.map((goal) => ({
-                  goal_id: goal.goal_id,
-                  text: goal.text,
-                  met: goal.met ? "T" : "F",
-                  child: goal.child_id,
-                  color: goal.color
-               })),
-            );
-         });
+         database
+            .getAllAsync(
+               "SELECT goals.*, children.color FROM goals LEFT JOIN children ON children.child_id = goals.child_id;",
+            )
+            .then((goals) => {
+               setGoals(
+                  goals.map((goal) => ({
+                     goal_id: goal.goal_id,
+                     text: goal.text,
+                     met: goal.met ? "T" : "F",
+                     child: goal.child_id,
+                     color: goal.color,
+                  })),
+               );
+            });
       } catch (error) {
          console.error("Error fetching goals document:", error);
       } finally {
@@ -276,13 +280,13 @@ export default function Goals() {
    // Draw screen
    return (
       // Holds all content below the header
-      <View style={styles.bodyContainer}>
-         {/* Allows content to be scrollable */}
-         <ScrollView style={styles.scrollContainer}>
-            {/* Holds goals content */}
-            <View style={styles.mainContentContainer}>
-               {/* Page title */}
-               <Text style={COMMONSTYLES.pageTitle}>Goals</Text>
+      <View style={COMMONSTYLES.bodyContainer}>
+         {/* Page title */}
+         <Text style={COMMONSTYLES.pageTitle}>Goals</Text>
+         {/* Holds goals content */}
+         <View style={COMMONSTYLES.mainContentContainer}>
+            {/* Allows content to be scrollable */}
+            <ScrollView style={COMMONSTYLES.scrollContainer}>
                {isLoading ? (
                   <ActivityIndicator size="large" color={COLORS.primaryColor} />
                ) : goals.length === 0 ? (
@@ -307,8 +311,8 @@ export default function Goals() {
                      />
                   ))
                )}
-            </View>
-         </ScrollView>
+            </ScrollView>
+         </View>
 
          {/* Toggles modal to add goals*/}
          <AddButton onPress={toggleAddModal} />
@@ -413,6 +417,7 @@ export default function Goals() {
                   {/* Input area */}
                   <TextInput
                      style={COMMONSTYLES.modalInput}
+                     value={editedGoalText}
                      placeholder="Enter your edited goal here ..."
                      placeholderTextColor={COLORS.placeholderText}
                      onChangeText={(text) => setEditedGoalText(text)}
@@ -445,10 +450,7 @@ export default function Goals() {
                            setEditedGoalChild(itemValue);
                         }}
                      >
-                        <Picker.Item
-                           label={"No child"}
-                           value={null}
-                        />
+                        <Picker.Item label={"No child"} value={null} />
                         {children.map((child) => (
                            <Picker.Item
                               label={child.child_name}
@@ -486,7 +488,12 @@ function GoalItem({
 }) {
    return (
       <View
-         style={[listItemStyles.contentContainer, child_color ? {backgroundColor: child_color} : {backgroundColor: COLORS.lightModeBG}]}
+         style={[
+            listItemStyles.contentContainer,
+            child_color
+               ? { backgroundColor: child_color }
+               : { backgroundColor: COLORS.lightModeBG },
+         ]}
       >
          <View style={listItemStyles.goalItems}>
             {/* Goal text */}
@@ -580,21 +587,6 @@ const listItemStyles = StyleSheet.create({
 
 // Main styles
 const styles = StyleSheet.create({
-   bodyContainer: {
-      flexGrow: 1,
-      backgroundColor: COLORS.lightModeBG,
-   },
-   scrollContainer: {
-      flexGrow: 1,
-      width: "auto",
-   },
-   mainContentContainer: {
-      flex: 1,
-      paddingTop: 10,
-      paddingBottom: 40,
-      paddingHorizontal: 40,
-      backgroundColor: COLORS.lightModeBG,
-   },
    tierSelecter: {
       margin: 10,
       height: 50,
@@ -602,7 +594,7 @@ const styles = StyleSheet.create({
       color: "black",
       dropdownIconColor: "black",
       backgroundColor: "#DDD",
-      dropdownRippleColor: "black"
+      dropdownRippleColor: "black",
    },
    tierText: {
       fontWeight: "bold",

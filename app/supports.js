@@ -167,13 +167,13 @@ const Supports = () => {
    // Draw screen
    return (
       // Holds all content below the header
-      <View style={styles.bodyContainer}>
-         {/* Allows the content to scroll */}
-         <ScrollView style={styles.scrollContainer}>
-            {/* Holds supports content */}
-            <View style={styles.mainContentContainer}>
-               {/* Page title */}
-               <Text style={COMMONSTYLES.pageTitle}>Supports</Text>
+      <View style={COMMONSTYLES.bodyContainer}>
+         {/* Page title */}
+         <Text style={COMMONSTYLES.pageTitle}>Supports</Text>
+         {/* Holds supports content */}
+         <View style={COMMONSTYLES.mainContentContainer}>
+            {/* Allows the content to scroll */}
+            <ScrollView style={COMMONSTYLES.scrollContainer}>
                {/* Display supports, if there are none display the empty message */}
                {isLoading ? (
                   <ActivityIndicator size="large" color={COLORS.primaryColor} />
@@ -192,8 +192,8 @@ const Supports = () => {
                      />
                   ))
                )}
-            </View>
-         </ScrollView>
+            </ScrollView>
+         </View>
 
          {/* Opens the add modal */}
          <AddButton onPress={toggleAddModal} />
@@ -222,7 +222,7 @@ const Supports = () => {
                   <Text style={COMMONSTYLES.modalTitle}>Add Support</Text>
                   <Text style={COMMONSTYLES.modalInfo}>
                      A support can be things that are going good, or things that
-                     make you stronger/better!
+                     make you stronger/better.
                   </Text>
 
                   {/* Input */}
@@ -294,16 +294,18 @@ const styles = StyleSheet.create({
       flexGrow: 1,
       backgroundColor: COLORS.lightModeBG,
    },
-   scrollContainer: {
-      flexGrow: 1,
-      width: "auto",
-   },
    mainContentContainer: {
       flex: 1,
       paddingTop: 20,
-      paddingBottom: 40,
+      paddingBottom: 50,
       paddingHorizontal: 40,
       backgroundColor: COLORS.lightModeBG,
+   },
+   scrollContainer: {
+      flexGrow: 1,
+      padding: 5,
+      // marginBottom: 75,
+      width: "auto",
    },
    addModalContainer: {
       flex: 1,

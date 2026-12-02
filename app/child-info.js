@@ -232,8 +232,7 @@ export default function ChildInfo() {
       toggleColorModal();
    };
 
-   const onSubmitColor = async () =>
-   {
+   const onSubmitColor = async () => {
       toggleColorModal();
       await database.runAsync(
          "UPDATE children SET color = ?  WHERE child_id = ?;",
@@ -243,7 +242,7 @@ export default function ChildInfo() {
       setEditingChildId(null);
       setEditedChildColor("");
       syncChildren();
-   }
+   };
 
    // Select avatar image for child
    // not being used right now because there are permissions issues etc. etc. see docs
@@ -284,13 +283,13 @@ export default function ChildInfo() {
    // Draw screen
    return (
       // Holds all content below the header
-      <View style={styles.bodyContainer}>
-         {/* Allows the content to scroll */}
-         <ScrollView style={styles.scrollContainer}>
-            {/* Holds children content */}
-            <View style={styles.mainContentContainer}>
-               {/* Page title */}
-               <Text style={COMMONSTYLES.pageTitle}>Children Info</Text>
+      <View style={COMMONSTYLES.bodyContainer}>
+         {/* Page title */}
+         <Text style={COMMONSTYLES.pageTitle}>Children Info</Text>
+         {/* Holds children content */}
+         <View style={COMMONSTYLES.mainContentContainer}>
+            {/* Allows the content to scroll */}
+            <ScrollView style={COMMONSTYLES.scrollContainer}>
                {/* Display children, if there are none display the empty message */}
                {isLoading ? (
                   <ActivityIndicator size="large" color={COLORS.primaryColor} />
@@ -314,8 +313,8 @@ export default function ChildInfo() {
                      />
                   ))
                )}
-            </View>
-         </ScrollView>
+            </ScrollView>
+         </View>
 
          {/* Opens the add modal */}
          <AddButton onPress={toggleAddModal} />
@@ -492,7 +491,11 @@ function ChildItem({
          >
             {/* Display blank avatar if there is no avatar saved */}
             {!avatar && (
-               <MaterialCommunityIcons name="account-circle" size={100} color={color} />
+               <MaterialCommunityIcons
+                  name="account-circle"
+                  size={100}
+                  color={color}
+               />
             )}
 
             {/* Display avatar if there is an avatar saved */}

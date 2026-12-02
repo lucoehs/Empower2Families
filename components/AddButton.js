@@ -21,8 +21,8 @@ export default function AddButton({ onPress }) {
 const styles = StyleSheet.create({
    container: {
       position: "absolute",
-      right: 20,
-      bottom: 60,
+      right: 5,
+      bottom: 55,
    },
    button: {
       alignItems: "center",

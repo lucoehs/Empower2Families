@@ -2,14 +2,30 @@ import { StyleSheet } from "react-native";
 import { COLORS } from "@/constants/Colors";
 
 export const COMMONSTYLES = StyleSheet.create({
-   closeButton: {
-      position: "absolute",
-      zIndex: 1,
-      top: 10,
-      right: 10,
+   bodyContainer: {
+      flexGrow: 1,
+      backgroundColor: COLORS.lightModeBG,
+   },
+   mainContentContainer: {
+      flex: 1,
+      paddingBottom: 40,
+      paddingHorizontal: 30,
+      backgroundColor: COLORS.lightModeBG,
+   },
+   scrollContainer: {
+      flexGrow: 1,
+      marginBottom: 10,
       padding: 10,
-      borderRadius: 50,
-      backgroundColor: "white",
+      paddingTop: 5,
+      width: "auto",
+   },
+   pageTitle: {
+      marginBottom: 5,
+      paddingTop: 15,
+      paddingHorizontal: 40,
+      width: "100%",
+      fontWeight: "bold",
+      fontSize: 24,
    },
    emptyAlert: {
       marginTop: "60%",
@@ -22,6 +38,15 @@ export const COMMONSTYLES = StyleSheet.create({
       flex: 1,
       alignItems: "center",
       justifyContent: "center",
+   },
+   closeButton: {
+      position: "absolute",
+      zIndex: 1,
+      top: 10,
+      right: 10,
+      padding: 10,
+      borderRadius: 50,
+      backgroundColor: "#FFFFFF",
    },
    errorText: {
       color: "red",
@@ -52,11 +77,6 @@ export const COMMONSTYLES = StyleSheet.create({
    },
    modalTitle: {
       marginBottom: 10,
-      fontWeight: "bold",
-      fontSize: 24,
-   },
-   pageTitle: {
-      marginBottom: 15,
       fontWeight: "bold",
       fontSize: 24,
    },

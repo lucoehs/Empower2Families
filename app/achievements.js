@@ -108,13 +108,13 @@ export default function Achievements() {
    // Draw screen
    return (
       // Holds all content below the header
-      <View style={styles.bodyContainer}>
-         {/* Allows the content to scroll */}
-         <ScrollView style={styles.scrollContainer}>
-            {/* Holds achievement content */}
-            <View style={styles.mainContentContainer}>
-               {/* Page title */}
-               <Text style={COMMONSTYLES.pageTitle}>Achievements</Text>
+      <View style={COMMONSTYLES.bodyContainer}>
+         {/* Page title */}
+         <Text style={COMMONSTYLES.pageTitle}>Achievements</Text>
+         {/* Holds achievement content */}
+         <View style={COMMONSTYLES.mainContentContainer}>
+            {/* Allows the content to scroll */}
+            <ScrollView style={COMMONSTYLES.scrollContainer}>
                {isLoading ? (
                   <ActivityIndicator size="large" color={COLORS.primaryColor} />
                ) : // Display empty message if there are no achievements added
@@ -134,8 +134,8 @@ export default function Achievements() {
                      />
                   ))
                )}
-            </View>
-         </ScrollView>
+            </ScrollView>
+         </View>
 
          {/* Add achievement button */}
          <AddButton onPress={toggleAddModal} />

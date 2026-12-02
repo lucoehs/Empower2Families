@@ -8,6 +8,7 @@ import { useDrizzleStudio } from "expo-drizzle-studio-plugin";
 
 // internal imports
 import { COLORS } from "@/constants/Colors";
+import { COMMONSTYLES } from "@/constants/CommonStyles";
 import SignInButton from "@/components/SignInButton";
 import WideNavButton from "@/components/WideNavButton";
 import SmallNavButton from "@/components/SmallNavButton";
@@ -20,10 +21,9 @@ export default function Home() {
    //useDrizzleStudio(db)
 
    return (
-      <ScrollView style={styles.scrollContainer}>
-         <View style={styles.mainContentContainer}>
+      <View style={COMMONSTYLES.mainContentContainer}>
+         <ScrollView style={COMMONSTYLES.scrollContainer}>
             <View style={styles.userContainer}>
-               {/* <SignInButton/> */}
                <SmallNavButton text="Child Info" navTo="child-info" />
                <SmallNavButton text="Statistics" navTo="statistics" />
             </View>
@@ -31,8 +31,8 @@ export default function Home() {
             <ButtonGrid text="Reflections" buttonInfo={reflectionButtons} />
             <RecentAchievements />
             <WideNavButton text="Resources" navTo="resources" />
-         </View>
-      </ScrollView>
+         </ScrollView>
+      </View>
    );
 }
 
@@ -56,18 +56,6 @@ const reflectionButtons = [
 ];
 
 const styles = StyleSheet.create({
-   scrollContainer: {
-      flexGrow: 1,
-      width: "auto",
-   },
-   mainContentContainer: {
-      flexGrow: 1,
-      flexDirection: "column",
-      paddingTop: 10,
-      paddingBottom: 40,
-      paddingHorizontal: 40,
-      backgroundColor: COLORS.lightModeBG,
-   },
    userContainer: {
       flexDirection: "row",
       alignItems: "center",

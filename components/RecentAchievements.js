@@ -47,10 +47,12 @@ const RecentAchievements = () => {
       setIsLoading(false);
    };
 
-   return (
-      <View style={raStyles.raContainer}>
-         <Text style={raStyles.title}>Recent Achievements</Text>
-         <View style={raStyles.tileContainer}>
+   return achievements.length === 0 ? (
+      <View></View>
+   ) : (
+      <View style={recentAcheivementsStyles.recentAcheivementsContainer}>
+         <Text style={recentAcheivementsStyles.title}>Recent Achievements</Text>
+         <View style={recentAcheivementsStyles.tileContainer}>
             {achievements.map((achievement) => (
                <Tile
                   key={achievement.id}
@@ -63,8 +65,8 @@ const RecentAchievements = () => {
    );
 };
 
-const raStyles = StyleSheet.create({
-   raContainer: {
+const recentAcheivementsStyles = StyleSheet.create({
+   recentAcheivementsContainer: {
       marginTop: 10,
    },
    title: {

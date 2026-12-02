@@ -71,7 +71,7 @@ export default function Stressors() {
       try {
          if (stressorText.length > 0) {
             await database.runAsync(
-               "INSERT INTO stressors (text) VALUES (?, ?);",
+               "INSERT INTO stressors (text) VALUES (?);",
                stressorText,
             );
             toggleAddModal(); // Close the add modal after adding
@@ -173,13 +173,13 @@ export default function Stressors() {
    // Draw screen
    return (
       // Holds all content below the header
-      <View style={styles.bodyContainer}>
-         {/* Allows the content to scroll */}
-         <ScrollView style={styles.scrollContainer}>
-            {/* Holds stressors content */}
-            <View style={styles.mainContentContainer}>
-               {/* Page title */}
-               <Text style={COMMONSTYLES.pageTitle}>Stressors</Text>
+      <View style={COMMONSTYLES.bodyContainer}>
+         {/* Page title */}
+         <Text style={COMMONSTYLES.pageTitle}>Stressors</Text>
+         {/* Holds stressors content */}
+         <View style={COMMONSTYLES.mainContentContainer}>
+            {/* Allows the content to scroll */}
+            <ScrollView style={COMMONSTYLES.scrollContainer}>
                {/* Display stressors, if there are none display the empty message */}
                {isLoading ? (
                   <ActivityIndicator size="large" color={COLORS.primaryColor} />
@@ -198,8 +198,8 @@ export default function Stressors() {
                      />
                   ))
                )}
-            </View>
-         </ScrollView>
+            </ScrollView>
+         </View>
 
          {/* Opens the add modal */}
          <AddButton onPress={toggleAddModal} />
@@ -228,7 +228,7 @@ export default function Stressors() {
                   <Text style={COMMONSTYLES.modalTitle}>Add Stressor</Text>
                   <Text style={COMMONSTYLES.modalInfo}>
                      A stressor can be anything that causes you strain or
-                     tension!
+                     tension.
                   </Text>
 
                   {/* Input */}

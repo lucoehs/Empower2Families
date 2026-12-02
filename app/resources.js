@@ -36,13 +36,16 @@ const Resources = ({ navigation }) => {
          name={expandedSections[sectionTitle] ? "chevron-up" : "chevron-down"}
          size={25}
          color="black"
+         style={styles.expandIcon}
       />
    );
 
    // Draw screen
    return (
-      <ScrollView style={styles.bodyContainer}>
-         <View style={styles.mainContentContainer}>
+      <View style={COMMONSTYLES.bodyContainer}>
+         {/* Page title */}
+         <Text style={COMMONSTYLES.pageTitle}>Resources</Text>
+         <ScrollView style={COMMONSTYLES.mainContentContainer}>
             <View style={styles.categoryContainer}>
                <TouchableOpacity
                   onPress={() =>
@@ -181,8 +184,8 @@ const Resources = ({ navigation }) => {
                   </>
                )}
             </View>
-         </View>
-      </ScrollView>
+         </ScrollView>
+      </View>
    );
 };
 
@@ -200,22 +203,27 @@ const styles = StyleSheet.create({
       paddingHorizontal: 40,
       backgroundColor: COLORS.lightModeBG,
    },
-   categoryTitle: {
-      fontWeight: "bold",
-      fontSize: 20,
+   categoryContainer: {
+      flex: 1,
+      marginVertical: 20,
    },
    titleContainer: {
       flex: 1,
       flexDirection: "row",
-      alignItems: "center",
       justifyContent: "space-between",
+      alignItems: "stretch",
       marginBottom: 10,
-      paddingBottom: 20,
+      paddingBottom: 15,
       borderBottomWidth: 1,
       borderColor: COLORS.primaryColor,
    },
-   categoryContainer: {
-      marginBottom: 30,
+   categoryTitle: {
+      flexShrink: 1,
+      fontWeight: "bold",
+      fontSize: 20,
+   },
+   expandIcon: {
+      marginRight: 10,
    },
 });
 

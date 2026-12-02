@@ -3,7 +3,7 @@
 // external imports
 import React, { use, useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View, Image } from "react-native";
-import { Link, router } from "expo-router";
+import { Link, useRouter, usePathname } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 // internal imports
@@ -11,13 +11,8 @@ import { COLORS } from "@/constants/Colors";
 
 // Component that contains the 'E2F' logo and home button
 export default function Navbar() {
-   
-   const [canGoBack, setCanGoBack] = useState(null);
+   const pathName = usePathname();
 
-   useEffect(() => {
-      setCanGoBack(router.canGoBack())
-   }, []);
-   
    return (
       <Link href="/" asChild>
          <Pressable>
@@ -26,7 +21,7 @@ export default function Navbar() {
                   source={require("../assets/images/logo.png")}
                   style={navStyles.image}
                />
-               {!canGoBack ? (
+               {pathName == "/" ? (
                   <Text style={navStyles.logo}>{getGreeting()}</Text>
                ) : (
                   <MaterialCommunityIcons name="home" size={32} color="black" />

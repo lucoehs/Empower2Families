@@ -74,13 +74,13 @@ export default function Statistics() {
    // Draw screen
    return (
       // Holds all content below the header
-      <View style={styles.bodyContainer}>
-         {/* Allows the content to scroll */}
-         <ScrollView style={styles.scrollContainer}>
-            {/* Holds statistics content */}
-            <View style={styles.mainContentContainer}>
-               {/* Page title */}
-               <Text style={styles.pageTitle}>Statistics</Text>
+      <View style={COMMONSTYLES.bodyContainer}>
+         {/* Page title */}
+         <Text style={COMMONSTYLES.pageTitle}>Statistics</Text>
+         {/* Holds statistics content */}
+         <View style={COMMONSTYLES.mainContentContainer}>
+            {/* Allows the content to scroll */}
+            <ScrollView style={COMMONSTYLES.scrollContainer}>
                {/* Display statistics, if there are none display the empty message */}
                {isLoading ? (
                   <ActivityIndicator size="large" color={COLORS.primaryColor} />
@@ -99,7 +99,7 @@ export default function Statistics() {
                      </View>
                      <View style={statisticsStyles.subContainer}>
                         <Text style={statisticsStyles.headerName}>Trends</Text>
-                        <View style={statisticsStyles.rowContainer}>
+                        <View style={statisticsStyles.buttonRowContainer}>
                            <TouchableOpacity
                               style={statisticsStyles.rectangleButton}
                            >
@@ -121,7 +121,7 @@ export default function Statistics() {
                            Graph will be here
                         </Text>
 
-                        <View style={statisticsStyles.rowContainer}>
+                        <View style={statisticsStyles.buttonRowContainer}>
                            <Text style={{ marginRight: 5 }}>Filter by:</Text>
                            <TouchableOpacity
                               style={statisticsStyles.rectangleButton}
@@ -142,8 +142,8 @@ export default function Statistics() {
                      </View>
                   </View>
                )}
-            </View>
-         </ScrollView>
+            </ScrollView>
+         </View>
       </View>
    );
 }
@@ -162,20 +162,20 @@ const statisticsStyles = StyleSheet.create({
    container: {
       flexDirection: "column",
       alignItems: "left",
-      marginVertical: 10,
-      padding: 10,
+      paddingVertical: 10,
       borderRadius: 5,
       backgroundColor: COLORS.lightModeBG,
    },
    subContainer: {
-      justifyContent:"center",
-      margin: 10,
+      justifyContent: "center",
+      margin: 5,
+      marginBottom: 10,
       padding: 15,
       borderWidth: 0.5,
       borderRadius: 10,
       borderStyle: "dashed",
    },
-   rowContainer: {
+   buttonRowContainer: {
       flexGrow: 1,
       flexDirection: "row",
       alignSelf: "center",
@@ -203,43 +203,10 @@ const statisticsStyles = StyleSheet.create({
       margin: 5,
       fontSize: 12,
    },
-   menu: {
-      position: "absolute",
-      top: -80,
-      right: -20,
-      padding: 10,
-      backgroundColor: COLORS.lightModeBG,
-      elevation: 5, // For Android shadow
-      shadowColor: "#000", // For iOS shadow
-      shadowOffset: { width: 2, height: 4 }, // For iOS shadow
-      shadowOpacity: 0.2, // For iOS shadow
-      shadowRadius: 10,
-   },
 });
 
 // Main styles
 const styles = StyleSheet.create({
-   bodyContainer: {
-      flexGrow: 1,
-      backgroundColor: COLORS.lightModeBG,
-   },
-   scrollContainer: {
-      flexGrow: 1,
-      width: "auto",
-   },
-   mainContentContainer: {
-      flex: 1,
-      paddingTop: 10,
-      paddingBottom: 40,
-      paddingHorizontal: 20,
-      backgroundColor: COLORS.lightModeBG,
-   },
-   pageTitle: {
-      marginBottom: 15,
-      marginLeft: 20,
-      fontWeight: "bold",
-      fontSize: 24,
-   },
    modalContainer: {
       flex: 1,
       alignItems: "center",

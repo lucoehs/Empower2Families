@@ -24,7 +24,6 @@ import {
    MenuOptions,
    MenuTrigger,
 } from "react-native-popup-menu";
-//import { printAsync } from "expo-print";
 
 // internal imports
 import { addContact } from "@/data/User";
@@ -270,13 +269,13 @@ export default function Network() {
    // Draw screen
    return (
       // Holds all content below the header
-      <View style={styles.bodyContainer}>
-         {/* Allows content to be scrollable */}
-         <ScrollView style={styles.scrollContainer}>
-            {/* Holds contacts list content */}
-            <View style={styles.mainContentContainer}>
-               {/* Page title */}
-               <Text style={COMMONSTYLES.pageTitle}>My Network</Text>
+      <View style={COMMONSTYLES.bodyContainer}>
+         {/* Page title */}
+         <Text style={COMMONSTYLES.pageTitle}>My Network</Text>
+         {/* Holds contacts list content */}
+         <View style={COMMONSTYLES.mainContentContainer}>
+            {/* Allows content to be scrollable */}
+            <ScrollView style={COMMONSTYLES.scrollContainer}>
                {/* Display contacts in network, if there are none display the empty message */}
                {network.length === 0 ? (
                   <View style={COMMONSTYLES.emptyAlertContainer}>
@@ -343,8 +342,8 @@ export default function Network() {
                      ) : null;
                   })
                )}
-            </View>
-         </ScrollView>
+            </ScrollView>
+         </View>
 
          {/* Opens the new message modal */}
          {/* <NewMessageButton onPress={printTest} /> */}
@@ -597,6 +596,7 @@ const contactStyles = StyleSheet.create({
       justifyContent: "space-between",
    },
    name: {
+      flexShrink: 1,
       marginBottom: 0,
       fontWeight: "bold",
       fontSize: 15,
@@ -658,10 +658,6 @@ const styles = StyleSheet.create({
       flexGrow: 1,
       width: "98%",
    },
-   bodyContainer: {
-      flexGrow: 1,
-      backgroundColor: COLORS.lightModeBG,
-   },
    mainContentContainer: {
       flex: 1,
       flexDirection: "column",
@@ -685,7 +681,7 @@ const styles = StyleSheet.create({
       alignItems: "center",
       justifyContent: "center",
       width: "100%",
-      backgroundColor: "rgba(255, 255, 255, 0.5)",
+      backgroundColor: "rgba(255, 255, 255, 0.3)",
    },
    contactsModalContent: {
       alignItems: "center",
@@ -695,6 +691,8 @@ const styles = StyleSheet.create({
       height: "90%",
       width: "90%",
       borderRadius: 20,
+      borderWidth: 2,
+      borderColor: "black",
       backgroundColor: COLORS.lightModeBG,
    },
    searchInput: {

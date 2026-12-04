@@ -26,6 +26,7 @@ import { File, Directory, Paths } from "expo-file-system";
 // internal imports
 import { COLORS } from "@/constants/Colors";
 import { COMMONSTYLES } from "@/constants/CommonStyles";
+import SharePDF from "@/components/SharePDF";
 
 export default function Statistics() {
    // Get database
@@ -38,6 +39,7 @@ export default function Statistics() {
    //const [children, setChildren] = useState([]);
 
    // Input variables
+   const [goals, setGoals] = useState([]);
 
    // Output variables
    const [errorMessage, setErrorMessage] = useState("");
@@ -135,6 +137,9 @@ export default function Statistics() {
                            </TouchableOpacity>
                            <TouchableOpacity
                               style={statisticsStyles.rectangleButton}
+                              onPress={() => {
+                                 console.log("Achievements button pressed");
+                              }}
                            >
                               <Text>Achievements</Text>
                            </TouchableOpacity>
@@ -143,6 +148,8 @@ export default function Statistics() {
                   </View>
                )}
             </ScrollView>
+
+            <SharePDF></SharePDF>
          </View>
       </View>
    );

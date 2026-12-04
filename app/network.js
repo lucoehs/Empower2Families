@@ -228,7 +228,6 @@ export default function Network() {
 
       // if they haven't then add them
       if (result === null) {
-         console.log("adding contact...." + name);
          return db.runAsync(
             "INSERT INTO CONTACTS (name, phone, level) VALUES (?, ?, ?);",
             name,
